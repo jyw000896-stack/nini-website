@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Morning Dashboard - Cheongpa-dong</title>
+    <!-- Google Fonts: Inter 적용 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome: 아이콘 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #fff5f7;
+            --card-bg: #ffffff;
+            --text-main: #5e4b50;
+            --accent: #ff85a2;
+            --shadow: 0 10px 20px rgba(255, 133, 162, 0.15);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 24px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 24px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        h2 { font-size: 1.1rem; margin-bottom: 20px; color: var(--accent); display: flex; align-items: center; gap: 10px; }
+
+        /* To-Do List */
+        #todo-input { width: 100%; padding: 12px; border: 2px solid #ffe4e9; border-radius: 12px; box-sizing: border-box; margin-bottom: 15px; outline: none; }
+        .todo-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #fff0f3; cursor: pointer; }
+        .todo-item.done { text-decoration: line-through; color: #c9b6b9; }
+        .delete-btn { color: #ffb7c5; cursor: pointer; border: none; background: none; }
+
+        /* 날씨 위젯 */
+        .weather-info { text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .temp { font-size: 3.5rem; font-weight: 700; color: var(--accent); margin: 10px 0; }
+
+        /* 엔터테인먼트 존 */
+        .music-list { list-style: none; padding: 0; margin: 0; }
+        .music-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #fff0f3; }
+        .music-link { text-decoration: none; color: var(--text-main); font-weight: 500; font-size: 0.95rem; }
+        .music-link:hover { color: var(--accent); }
+        .yt-icon { color: #ff0000; margin-left: 10px; }
+
+        .quick-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+        .btn-link { padding: 10px; border-radius: 12px; background: #fff0f3; text-decoration: none; color: var(--text-main); text-align: center; font-size: 0.85rem; transition: 0.3s; }
+        .btn-link:hover { background: var(--accent); color: white; }
+    </style>
+</head>
+<body>
+
+<div class="dashboard">
+    <!-- 1. 일정 체크리스트 -->
+    <section class="card">
+        <h2><i class="fa-solid fa-heart"></i> 오늘의 할 일</h2>
+        <input type="text" id="todo-input" placeholder="할 일을 입력하고 Enter를 누르세요...">
+        <div id="todo-list"></div>
+    </section>
+
+    <!-- 2. 청파동 날씨 -->
+    <section class="card weather-info">
+        <h2><i class="fa-solid fa-location-dot"></i> 청파동 날씨</h2>
+        <div class="temp">23°C</div>
+        <p>맑음 / 미세먼지 아주 좋음</p>
+        <div style="font-size: 4rem; color: #ffca28;"><i class="fa-solid fa-sun"></i></div>
+    </section>
+
+    <!-- 3. 엔터테인먼트 존 -->
+    <section class="card">
+        <h2><i class="fa-solid fa-music"></i> Taylor's Vibe</h2>
+        <ul class="music-list">
+            <li class="music-item">
+                <a href="https://www.youtube.com/watch?v=nfWlot6h_JM" target="_blank" class="music-link">Blank Space</a>
+                <i class="fa-brands fa-youtube yt-icon"></i>
+            </li>
+            <li class="music-item">
+                <a href="https://www.youtube.com/watch?v=WA4iX5D9Z64" target="_blank" class="music-link">Anti-Hero</a>
+                <i class="fa-brands fa-youtube yt-icon"></i>
+            </li>
+            <li class="music-item">
+                <a href="https://www.youtube.com/watch?v=8xg3vE8Ie_E" target="_blank" class="music-link">Shake It Off</a>
+                <i class="fa-brands fa-youtube yt-icon"></i>
+            </li>
+        </ul>
+        <div class="quick-links">
+            <a href="https://notion.so" target="_blank" class="btn-link">Notion</a>
+            <a href="https://google.com" target="_blank" class="btn-link">Google</a>
+        </div>
+    </section>
+</div>
+
+<script>
+    // 할 일 추가 로직
+    const input = document.getElementById('todo-input');
+    const todoList = document.getElementById('todo-list');
+
+    input.addEventListener('keypress', function (e) {
+        if (e.key === 'Enter' && input.value.trim() !== "") {
+            const div = document.createElement('div');
+            div.className = 'todo-item';
+            div.innerHTML = `
+                <span onclick="this.parentElement.classList.toggle('done')">
+                    <i class="fa-regular fa-circle"></i> ${input.value}
+                </span>
+                <button class="delete-btn" onclick="this.parentElement.remove()">
+                    <i class="fa-solid fa-trash-can"></i>
+                </button>
+            `;
+            todoList.appendChild(div);
+            input.value = '';
+        }
+    });
+</script>
+
+</body>
+</html>
